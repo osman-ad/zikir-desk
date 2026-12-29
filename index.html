@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zikir Desk — Your Daily Zikr Companion | Download for PC & Mobile</title>
+<meta name="description" content="Zikir Desk is a calm, modern zikr counter for desktop and mobile. Count your dhikr, protect your focus, and sync your history across every device with one account.">
+<meta property="og:title" content="Zikir Desk — Your Daily Zikr Companion">
+<meta property="og:description" content="Track your zikr, protect your focus, and live a more peaceful life. One account, every device.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/logo-tile-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ZIKIR DESK — official site
+   Design language: emerald & gold, calm, spiritual, human-crafted
+   Dark: deep green-obsidian. Light: flat warm white, no glass.
+   ============================================================ */
+:root{
+  --bg:#08150F; --bg2:#0A1B14; --panel:#0C231A; --panel2:#0F2B20; --panel3:#123527;
+  --line:rgba(212,175,55,.16); --line2:rgba(255,255,255,.07);
+  --txt:#ECF4EF; --mut:#93AFA3; --mut2:#6E8A7D;
+  --em:#10B981; --em2:#34D399; --emsoft:rgba(16,185,129,.13);
+  --gold:#D4AF37; --gold2:#F0D77B; --goldsoft:rgba(212,175,55,.12);
+  --cream:#F7F3EA; --ink:#08150F;
+  --shadow:0 18px 48px rgba(0,0,0,.42);
+  --r-lg:22px; --r-md:16px; --r-sm:10px;
+  --navbg:rgba(8,21,15,.92);
+}
+body[data-theme="light"]{
+  --bg:#FAFAF6; --bg2:#F5F3EC; --panel:#FFFFFF; --panel2:#F6F4EC; --panel3:#EFEDDF;
+  --line:#E6E2D4; --line2:#EDEAE0;
+  --txt:#1B241F; --mut:#5F6F66; --mut2:#8B978F;
+  --em:#0C8F66; --em2:#0A7A57; --emsoft:rgba(12,143,102,.09);
+  --gold:#A9822C; --gold2:#8A6A1F; --goldsoft:rgba(169,130,44,.10);
+  --cream:#F7F3EA; --ink:#123326;
+  --shadow:0 14px 36px rgba(24,40,32,.10);
+  --navbg:rgba(250,250,246,.94);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .35s ease,color .35s ease}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.05'%3E%3Cpath d='M60 8 L77 43 L112 60 L77 77 L60 112 L43 77 L8 60 L43 43 Z'/%3E%3Ccircle cx='60' cy='60' r='14'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-theme="light"]::before{opacity:.55}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;line-height:1.22;letter-spacing:-.01em}
+.ar{font-family:'Amiri',serif}
+.bn{font-family:'Noto Sans Bengali',sans-serif}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--gold);color:#0A1A12}
+
+/* ---------- pages (:target routing, JS-off safe) ---------- */
+.zd-page{display:none;position:relative;z-index:1;min-height:100vh}
+.zd-page:target{display:block}
+#pg-home{display:block}
+.zd-page:target ~ #pg-home{display:none}
+#pg-login:target,#pg-signup:target{min-height:calc(100vh - 73px)}
+#pg-login:target ~ footer,#pg-signup:target ~ footer{display:none}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.section{padding:84px 0}
+.section.tint{background:var(--bg2)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+.sec-title{font-size:clamp(1.7rem,3.2vw,2.35rem);font-weight:700;color:var(--txt)}
+.sec-sub{color:var(--mut);max-width:620px;margin-top:12px;font-size:1.02rem}
+.center{text-align:center}.center .sec-sub{margin-left:auto;margin-right:auto}
+.center .eyebrow::after{content:"";width:26px;height:1px;background:var(--gold)}
+
+/* ---------- header ---------- */
+.nav{position:sticky;top:0;z-index:50;background:transparent;border-bottom:1px solid transparent;transition:background .35s ease,border-color .35s ease}
+.nav.solid{background:var(--navbg);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+.nav-in{max-width:1160px;margin:0 auto;padding:0 28px;height:72px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand img{width:44px;height:44px}
+.brand b{font-family:'Poppins',sans-serif;font-size:1.18rem;font-weight:700;letter-spacing:-.01em}
+.brand b span{color:var(--gold)}
+.nav-links{display:flex;gap:6px;list-style:none;margin-left:8px}
+.nav-links a{display:block;padding:9px 15px;border-radius:999px;font-size:.92rem;font-weight:500;color:var(--mut);transition:.2s}
+.nav-links a:hover{color:var(--txt);background:var(--emsoft)}
+.nav-links a.on{color:var(--txt);background:var(--emsoft)}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:12px}
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold);display:grid;place-items:center;transition:.2s}
+.theme-btn:hover{border-color:var(--gold)}
+.theme-btn svg{width:19px;height:19px}
+#nav-tgl{display:none}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--txt);place-items:center}
+.burger svg{width:20px;height:20px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 26px;border-radius:14px;font-weight:600;font-size:.95rem;border:1px solid transparent;transition:.22s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:linear-gradient(135deg,var(--em),#0A7A57);color:#04120C;box-shadow:0 10px 26px rgba(16,185,129,.28)}
+body[data-theme="light"] .btn-primary{color:#FBFDFB}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(16,185,129,.38)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#B8942B);color:#1B1403;box-shadow:0 10px 26px rgba(212,175,55,.24)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--txt);background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-sm{padding:10px 20px;font-size:.88rem;border-radius:12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none!important;background:var(--panel2)!important;color:var(--mut)!important;border-color:var(--line)!important}
+
+/* ---------- chips / cards ---------- */
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;font-weight:600;color:var(--mut);background:transparent}
+.chip.gold{color:var(--gold);border-color:rgba(212,175,55,.35);background:var(--goldsoft)}
+.chip.em{color:var(--em);border-color:rgba(16,185,129,.35);background:var(--emsoft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:74px 0 88px}
+.hero::after{content:"";position:absolute;top:-220px;right:-180px;width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(circle,rgba(16,185,129,.16),transparent 65%);pointer-events:none}
+body[data-theme="light"] .hero::after{background:radial-gradient(circle,rgba(16,185,129,.10),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+.hero-copy .eyebrow{margin-bottom:20px}
+.hero-copy h1{font-size:clamp(2.5rem,5.4vw,3.9rem);font-weight:800;letter-spacing:-.02em}
+.hero-copy h1 .hl{color:var(--gold)}
+.hero-sub{margin-top:18px;font-size:1.1rem;color:var(--mut);max-width:480px}
+.hero-sub .bnline{display:block;margin-top:10px;font-size:.98rem;color:var(--mut2)}
+.hero-btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.arch-wrap{position:relative;display:grid;place-items:center}
+.arch{position:relative;width:min(430px,100%);aspect-ratio:.82;border-radius:215px 215px 26px 26px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  background:linear-gradient(180deg,#0E3A28 0%,#0A2A1D 55%,#082017 100%)}
+body[data-theme="light"] .arch{background:linear-gradient(180deg,#12503A 0%,#0D3B2A 55%,#0A2C1F 100%)}
+.arch .wp{position:absolute;inset:auto 0 0 0;height:46%;width:100%;object-fit:cover;opacity:.55;filter:saturate(.85)}
+.arch::before{content:"";position:absolute;inset:14px;border:1px solid rgba(212,175,55,.35);border-radius:201px 201px 16px 16px;pointer-events:none}
+.arch::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 50% 26%,rgba(212,175,55,.14),transparent 42%),
+  radial-gradient(circle at 50% 78%,rgba(16,185,129,.18),transparent 55%);pointer-events:none}
+.arch-logo{position:absolute;top:13%;left:50%;transform:translateX(-50%);width:190px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))}
+.arch-moon{position:absolute;top:7.5%;left:50%;transform:translateX(-50%);width:54px;color:var(--gold);opacity:.95}
+.float-chip{position:absolute;display:flex;align-items:center;gap:11px;padding:12px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);animation:bob 5.5s ease-in-out infinite}
+.float-chip .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
+.float-chip .ic svg{width:19px;height:19px}
+.float-chip b{display:block;font-family:'Poppins',sans-serif;font-size:1.02rem;line-height:1.15}
+.float-chip span{font-size:.74rem;color:var(--mut)}
+.fc1{top:20%;left:-9%}.fc2{bottom:18%;right:-7%;animation-delay:1.6s}.fc3{bottom:6%;left:4%;animation-delay:3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.lantern{position:absolute;color:var(--gold);opacity:.8;animation:sway 6s ease-in-out infinite}
+.lantern.l1{top:9%;left:6%;width:30px}
+.lantern.l2{top:13%;right:7%;width:24px;animation-delay:1.4s}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* ---------- live dhikr demo (tap the arch) ---------- */
+.arch{cursor:pointer;user-select:none;-webkit-user-select:none}
+.arch-beads{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);pointer-events:none;z-index:2}
+.arch-beads path{fill:none;stroke:none}
+.ab-bead{fill:rgba(212,175,55,.14);stroke:rgba(212,175,55,.4);stroke-width:1;opacity:.5;transition:fill .25s,stroke .25s,opacity .25s}
+.ab-bead.lit{fill:#EBC468;stroke:#F4DE9C;opacity:1;filter:drop-shadow(0 0 5px rgba(235,196,104,.85))}
+.arch-beads.flash .ab-bead{animation:beadFlash .9s ease}
+@keyframes beadFlash{0%,100%{opacity:.5}35%{opacity:1}}
+.arch-ripple{position:absolute;width:90px;height:90px;border-radius:50%;border:1.5px solid rgba(235,196,104,.55);pointer-events:none;z-index:2;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:rippleOut .7s ease-out forwards}
+@keyframes rippleOut{from{transform:translate(-50%,-50%) scale(.3);opacity:.9}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.demo-pill{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:9px 20px;border-radius:999px;background:rgba(4,16,10,.58);border:1px solid rgba(212,175,55,.38);backdrop-filter:blur(4px);z-index:3;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.demo-pill .ar{font-size:1.18rem;color:#F5E7C2;line-height:1}
+.demo-pill b{font-family:'Poppins',sans-serif;font-size:.84rem;font-weight:600;color:#EDD9A0;letter-spacing:.05em}
+.demo-pill.pop{animation:pillPop .32s ease}
+@keyframes pillPop{0%{transform:translate(-50%,-50%) scale(.93)}55%{transform:translate(-50%,-50%) scale(1.05)}100%{transform:translate(-50%,-50%) scale(1)}}
+.demo-hint{position:absolute;top:63.5%;left:50%;transform:translateX(-50%);font-size:.64rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:rgba(240,224,178,.8);z-index:3;white-space:nowrap;transition:opacity .6s;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.demo-hint.off{opacity:0}
+@media(max-width:760px){.demo-pill{padding:7px 15px}.demo-pill .ar{font-size:1.02rem}.demo-pill b{font-size:.76rem}.demo-hint{font-size:.56rem;letter-spacing:.18em}}
+
+/* ---------- stats band ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{padding:26px 24px;border-radius:var(--r-md);background:var(--panel);border:1px solid var(--line);text-align:center;transition:.25s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.4)}
+.stat b{display:block;font-family:'Poppins',sans-serif;font-size:1.9rem;font-weight:700;color:var(--gold)}
+.stat span{font-size:.85rem;color:var(--mut)}
+
+/* ---------- features ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feat{padding:30px 28px;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden;transition:.25s}
+.feat::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--em),var(--gold));opacity:0;transition:.25s}
+.feat:hover{transform:translateY(-5px);border-color:rgba(212,175,55,.38)}
+.feat:hover::before{opacity:1}
+.feat .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:var(--emsoft);color:var(--em);border:1px solid rgba(16,185,129,.25);margin-bottom:20px}
+.feat .ic svg{width:24px;height:24px}
+.feat:nth-child(2n) .ic{background:var(--goldsoft);color:var(--gold);border-color:rgba(212,175,55,.3)}
+.feat h3{font-size:1.12rem;margin-bottom:9px}
+.feat p{color:var(--mut);font-size:.93rem}
+
+/* ---------- sync section ---------- */
+.sync-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.sync-diagram{display:flex;align-items:center;gap:22px;padding:10px 6px}
+.sync-nodes{flex:1;display:grid;gap:20px;min-width:0}
+.sync-node{position:relative;z-index:1;display:flex;align-items:center;gap:13px;padding:15px 20px;border-radius:15px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:600}
+.sync-node .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.sync-node .ic svg{width:20px;height:20px}
+.sync-node small{display:block;font-size:.74rem;font-weight:500;color:var(--mut)}
+.sync-link{width:30px;flex-shrink:0;border-top:2px dashed rgba(212,175,55,.45)}
+.sync-hub{width:104px;height:104px;flex-shrink:0;border-radius:50%;background:var(--panel2);border:1px solid rgba(212,175,55,.45);display:grid;place-items:center;box-shadow:0 0 0 12px var(--panel2),0 14px 34px rgba(0,0,0,.4)}
+.sync-hub img{width:62px;height:62px}
+@media(max-width:760px){
+  .sync-diagram{gap:12px}
+  .sync-node{padding:12px 15px}
+  .sync-hub{width:84px;height:84px;box-shadow:0 0 0 9px var(--panel2),0 14px 34px rgba(0,0,0,.4)}
+  .sync-hub img{width:50px;height:50px}
+}
+.sync-steps{display:grid;gap:16px;margin-top:34px}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step .no{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:.9rem;flex-shrink:0}
+.step b{display:block;font-size:1rem}
+.step p{color:var(--mut);font-size:.92rem;margin-top:2px}
+
+/* ---------- download ---------- */
+.dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.dl-card{padding:30px;display:flex;flex-direction:column;gap:16px;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line);transition:.25s}
+.dl-card:hover{border-color:rgba(212,175,55,.4);transform:translateY(-4px)}
+.dl-head{display:flex;align-items:center;gap:16px}
+.dl-head .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:var(--emsoft);color:var(--em);border:1px solid rgba(16,185,129,.25)}
+.dl-head .ic svg{width:26px;height:26px}
+.dl-head b{font-family:'Poppins',sans-serif;font-size:1.15rem;display:block}
+.dl-head span{font-size:.82rem;color:var(--mut)}
+.dl-meta{display:flex;gap:10px;flex-wrap:wrap}
+.dl-card p{color:var(--mut);font-size:.92rem;flex:1}
+.dl-note{margin-top:30px;padding:18px 22px;border-radius:var(--r-md);border:1px dashed rgba(212,175,55,.4);color:var(--mut);font-size:.9rem;display:flex;gap:12px;align-items:flex-start}
+.dl-note svg{width:19px;height:19px;color:var(--gold);flex-shrink:0;margin-top:2px}
+
+/* ---------- about / contact ---------- */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
+.about-points{display:grid;gap:14px;margin-top:26px}
+.ap{display:flex;gap:13px;align-items:flex-start;font-size:.96rem;color:var(--mut)}
+.ap svg{width:20px;height:20px;color:var(--em);flex-shrink:0;margin-top:3px}
+.ap b{color:var(--txt)}
+.road{margin-top:22px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);overflow:hidden}
+.road-row{display:flex;gap:14px;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line2);font-size:.93rem}
+.road-row:last-child{border-bottom:0}
+.tag{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;flex-shrink:0}
+.tag.live{background:var(--emsoft);color:var(--em)}
+.tag.soon{background:var(--goldsoft);color:var(--gold)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.contact-card{padding:30px;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line)}
+.contact-card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--goldsoft);color:var(--gold);margin-bottom:18px}
+.contact-card .ic svg{width:22px;height:22px}
+.contact-card h3{margin-bottom:8px}
+.contact-card p{color:var(--mut);font-size:.93rem}
+.contact-card a.mail{color:var(--em);font-weight:600}
+
+/* ---------- auth pages ---------- */
+/* one continuous canvas: no split between the two halves */
+.auth-wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 73px);overflow:hidden;
+  background:linear-gradient(115deg,#0D2E20 0%,#0B271B 40%,#081D14 72%,#06150E 100%)}
+.auth-wrap::before{content:"";position:absolute;inset:0;opacity:.045;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%23F0D77B' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='28'/%3E%3Ccircle cx='0' cy='0' r='58'/%3E%3Ccircle cx='0' cy='0' r='88'/%3E%3Ccircle cx='170' cy='0' r='28'/%3E%3Ccircle cx='170' cy='0' r='58'/%3E%3Ccircle cx='170' cy='0' r='88'/%3E%3Ccircle cx='0' cy='170' r='28'/%3E%3Ccircle cx='0' cy='170' r='58'/%3E%3Ccircle cx='0' cy='170' r='88'/%3E%3Ccircle cx='170' cy='170' r='28'/%3E%3Ccircle cx='170' cy='170' r='58'/%3E%3Ccircle cx='170' cy='170' r='88'/%3E%3Ccircle cx='85' cy='85' r='28'/%3E%3Ccircle cx='85' cy='85' r='58'/%3E%3C/g%3E%3C/svg%3E")}
+.auth-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(920px 640px at 6% 16%,rgba(16,185,129,.16),transparent 62%),
+             radial-gradient(760px 540px at 50% 108%,rgba(212,175,55,.09),transparent 64%),
+             radial-gradient(640px 440px at 98% 92%,rgba(212,175,55,.08),transparent 66%)}
+/* ---------- auth pages ---------- */
+/* (merged) */
+.auth-brand{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:36px 40px 24px;overflow:hidden}
+body[data-theme="light"] .auth-brand{background:none}
+.auth-brand::before{content:"";position:absolute;inset:-30%;opacity:.05;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%23F0D77B' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='28'/%3E%3Ccircle cx='0' cy='0' r='58'/%3E%3Ccircle cx='0' cy='0' r='88'/%3E%3Ccircle cx='170' cy='0' r='28'/%3E%3Ccircle cx='170' cy='0' r='58'/%3E%3Ccircle cx='170' cy='0' r='88'/%3E%3Ccircle cx='0' cy='170' r='28'/%3E%3Ccircle cx='0' cy='170' r='58'/%3E%3Ccircle cx='0' cy='170' r='88'/%3E%3Ccircle cx='170' cy='170' r='28'/%3E%3Ccircle cx='170' cy='170' r='58'/%3E%3Ccircle cx='170' cy='170' r='88'/%3E%3Ccircle cx='85' cy='85' r='28'/%3E%3Ccircle cx='85' cy='85' r='58'/%3E%3C/g%3E%3C/svg%3E");
+  animation:driftRipple 70s linear infinite;
+  -webkit-mask-image:linear-gradient(90deg,#000 52%,transparent 94%);
+  mask-image:linear-gradient(90deg,#000 52%,transparent 94%)}
+@keyframes driftRipple{to{transform:translate(170px,170px)}}
+@keyframes spinPat{to{transform:rotate(360deg)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.ab-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;flex:1;min-height:0}
+.logo-halo{position:relative;display:grid;place-items:center;margin-bottom:12px;animation:riseIn .85s ease .05s both}
+.logo-halo::before{content:"";position:absolute;width:215px;height:215px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(212,175,55,.30),transparent 62%);animation:haloPulse 4.5s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.09)}}
+.auth-brand img.logo{width:140px;position:relative;filter:drop-shadow(0 12px 26px rgba(0,0,0,.5))}
+.bt{text-align:center;position:relative;animation:riseIn .85s ease .22s both}
+.bt b{font-family:'Poppins',sans-serif;font-size:1.52rem;color:#FDFBF4;letter-spacing:.01em}
+.bt b span{color:var(--gold2)}
+.bt .tag2{display:block;font-family:'Poppins',sans-serif;font-size:1.04rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);margin-top:9px}
+.ornament{display:flex;align-items:center;gap:10px;margin:15px 0 17px;animation:riseIn .85s ease .38s both}
+.ornament span{height:1px;width:74px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.75))}
+.ornament span:last-child{background:linear-gradient(90deg,rgba(212,175,55,.75),transparent)}
+.ornament i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 12px rgba(212,175,55,.65);animation:diamondGlow 3.2s ease-in-out infinite}
+@keyframes diamondGlow{0%,100%{box-shadow:0 0 6px rgba(212,175,55,.4)}50%{box-shadow:0 0 16px rgba(240,215,123,.9)}}
+.verse-card{width:100%;max-width:432px;padding:15px 20px;border-radius:16px;background:rgba(7,22,15,.55);border:1px solid rgba(212,175,55,.28);text-align:center;display:flex;align-items:center;justify-content:center;position:relative}
+.verse-card.ayah{animation:riseIn .85s ease .5s both}
+.verse-card.hadith{animation:riseIn .85s ease .66s both}
+.verse-card+.verse-card{margin-top:13px}
+body[data-theme="light"] .verse-card{background:rgba(6,20,13,.72)}
+body[data-theme="light"] .auth-wrap{background:linear-gradient(115deg,#F6F2E6 0%,#F1EBDB 45%,#ECE4D0 100%)}
+body[data-theme="light"] .auth-wrap::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%230E3A28' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='28'/%3E%3Ccircle cx='0' cy='0' r='58'/%3E%3Ccircle cx='0' cy='0' r='88'/%3E%3Ccircle cx='170' cy='0' r='28'/%3E%3Ccircle cx='170' cy='0' r='58'/%3E%3Ccircle cx='170' cy='0' r='88'/%3E%3Ccircle cx='0' cy='170' r='28'/%3E%3Ccircle cx='0' cy='170' r='58'/%3E%3Ccircle cx='0' cy='170' r='88'/%3E%3Ccircle cx='170' cy='170' r='28'/%3E%3Ccircle cx='170' cy='170' r='58'/%3E%3Ccircle cx='170' cy='170' r='88'/%3E%3Ccircle cx='85' cy='85' r='28'/%3E%3Ccircle cx='85' cy='85' r='58'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-theme="light"] .auth-wrap::after{background:radial-gradient(920px 640px at 6% 16%,rgba(16,185,129,.10),transparent 62%),
+             radial-gradient(760px 540px at 50% 108%,rgba(212,175,55,.10),transparent 64%),
+             radial-gradient(640px 440px at 98% 92%,rgba(212,175,55,.10),transparent 66%)}
+body[data-theme="light"] .auth-brand::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%230E3A28' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='28'/%3E%3Ccircle cx='0' cy='0' r='58'/%3E%3Ccircle cx='0' cy='0' r='88'/%3E%3Ccircle cx='170' cy='0' r='28'/%3E%3Ccircle cx='170' cy='0' r='58'/%3E%3Ccircle cx='170' cy='0' r='88'/%3E%3Ccircle cx='0' cy='170' r='28'/%3E%3Ccircle cx='0' cy='170' r='58'/%3E%3Ccircle cx='0' cy='170' r='88'/%3E%3Ccircle cx='170' cy='170' r='28'/%3E%3Ccircle cx='170' cy='170' r='58'/%3E%3Ccircle cx='170' cy='170' r='88'/%3E%3Ccircle cx='85' cy='85' r='28'/%3E%3Ccircle cx='85' cy='85' r='58'/%3E%3C/g%3E%3C/svg%3E")}
+body[data-theme="light"] .bt b{color:#10331F}
+body[data-theme="light"] .bt .tag2{color:#A5771C}
+body[data-theme="light"] .verse-label{color:#A5771C}
+body[data-theme="light"] .farch g{stroke:#0E3A28}
+
+.vp{transition:opacity .7s ease,transform .7s ease}
+.vp.swapping{opacity:0;transform:translateY(7px)}
+.vp .va{font-family:'Amiri',serif;font-size:1.28rem;line-height:1.68;color:#FDFBF4}
+.vp .vt2{font-size:.77rem;font-style:italic;color:rgba(236,244,239,.55);margin-top:4px}
+.vp .vt{font-size:.85rem;color:rgba(236,244,239,.86);margin-top:6px}
+.vp .vs{margin-top:7px;font-size:.67rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold2)}
+.verse-label{margin-top:auto;padding-top:14px;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(240,215,123,.85);animation:riseIn .85s ease .82s both}
+.sparks i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--gold2);filter:blur(1px);opacity:0;animation:sparkUp 10s linear infinite}
+.sparks i:nth-child(1){left:12%;animation-delay:0s;animation-duration:11s}
+.sparks i:nth-child(2){left:30%;animation-delay:2.6s;animation-duration:9s}
+.sparks i:nth-child(3){left:48%;animation-delay:5.1s;animation-duration:12s}
+.sparks i:nth-child(4){left:63%;animation-delay:1.4s;animation-duration:10s}
+.sparks i:nth-child(5){left:78%;animation-delay:4.2s;animation-duration:9.5s}
+.sparks i:nth-child(6){left:90%;animation-delay:6.8s;animation-duration:11.5s}
+@keyframes sparkUp{0%{transform:translateY(0);opacity:0}10%{opacity:.65}65%{opacity:.3}100%{transform:translateY(-660px);opacity:0}}
+@media(max-width:1020px){
+  .auth-brand{min-height:0;padding:40px 24px 28px}
+  .auth-brand img.logo{width:112px}
+  .logo-halo::before{width:170px;height:170px}
+  .verse-label{margin-top:18px}
+}
+@keyframes spinPatRev{to{transform:rotate(-360deg)}}
+@keyframes breathe{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.05)}}
+.auth-form-side{position:relative;display:flex;align-items:center;justify-content:center;padding:56px 30px;overflow:hidden}
+
+.auth-form-side .auth-card{position:relative;z-index:1}
+.auth-form-side .farch{position:absolute;right:-40px;bottom:-24px;width:190px;height:266px;opacity:.09;pointer-events:none}
+
+
+
+.auth-card{width:100%;max-width:430px;padding:40px 38px;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.auth-card h2{font-size:1.65rem;margin-bottom:6px}
+.auth-card .as{color:var(--mut);font-size:.93rem;margin-bottom:28px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:7px;color:var(--txt)}
+.field input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font-size:.95rem;font-family:inherit;outline:none;transition:.2s}
+.field input:focus{border-color:var(--em);box-shadow:0 0 0 3px var(--emsoft)}
+.auth-alt{margin-top:22px;text-align:center;font-size:.9rem;color:var(--mut)}
+.auth-alt a{color:var(--em);font-weight:600}
+.auth-msg{display:none;margin-top:14px;padding:11px 14px;border-radius:11px;font-size:.86rem}
+.auth-msg.ok{display:block;background:var(--emsoft);color:var(--em);border:1px solid rgba(16,185,129,.3)}
+.auth-msg.err{display:block;background:rgba(220,80,80,.1);color:#E4746E;border:1px solid rgba(220,80,80,.3)}
+.demo-badge{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:6px 13px;border-radius:999px;background:var(--goldsoft);border:1px solid rgba(212,175,55,.35);color:var(--gold);font-size:.76rem;font-weight:600}
+
+/* ---------- account (sync dashboard) ---------- */
+.acct-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;align-items:start}
+.acct-user{padding:32px;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line)}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--em),#0A7A57);color:#04120C;display:grid;place-items:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;margin-bottom:16px}
+.acct-user h3{font-size:1.3rem}
+.acct-user .mail{color:var(--mut);font-size:.9rem;word-break:break-all}
+.acct-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.sync-box{padding:32px;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line)}
+.sync-status{display:flex;align-items:center;gap:10px;font-size:.92rem;font-weight:600;margin-bottom:20px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mut2)}
+.dot.on{background:var(--em);box-shadow:0 0 0 4px var(--emsoft)}
+.dot.warn{background:var(--gold);box-shadow:0 0 0 4px var(--goldsoft)}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line2);font-size:.93rem}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--mut)}
+.kv b{text-align:right}
+.mini-note{margin-top:16px;font-size:.8rem;color:var(--mut2)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg2);position:relative;z-index:1}
+.foot-in{max-width:1160px;margin:0 auto;padding:56px 28px 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.foot-brand img{width:52px;height:52px;margin-bottom:14px}
+.foot-brand p{color:var(--mut);font-size:.9rem;max-width:280px}
+.foot-col b{display:block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.foot-col a{display:block;color:var(--mut);font-size:.92rem;padding:5px 0;transition:.2s}
+.foot-col a:hover{color:var(--txt)}
+.foot-base{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line2);color:var(--mut2);font-size:.82rem;flex-wrap:wrap}
+
+/* ---------- reveal animation ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .hero-grid,.sync-grid,.about-grid{grid-template-columns:1fr;gap:44px}
+  .arch-wrap{order:-1}
+  .fc1{left:2%}.fc2{right:2%}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .dl-grid{grid-template-columns:1fr}
+  .auth-wrap{grid-template-columns:1fr}
+  .auth-brand{min-height:300px;padding:44px 24px}
+  .auth-brand img.logo{width:110px}
+  .acct-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  .section{padding:60px 0}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--line);padding:14px 20px 20px;display:none;gap:4px;box-shadow:var(--shadow)}
+  .nav-links a{padding:12px 14px;border-radius:12px}
+  #nav-tgl:checked ~ .nav-links{display:flex}
+  .burger{display:grid}
+  .nav-in{position:relative;gap:14px}
+  .nav-cta .btn{display:none}
+  .feat-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .float-chip{padding:10px 14px}
+  .fc1{top:14%}.fc3{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .arch{width:min(340px,100%)}
+  .arch-logo{width:150px}
+}
+
+/* ---------- polish pass: motion & effects ---------- */
+.zd-page:target{animation:pageIn .5s ease}
+#pg-home{animation:pageIn .5s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero::before{content:"";position:absolute;top:-150px;left:-170px;width:540px;height:540px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(212,175,55,.10),transparent 62%);animation:orbDrift 16s ease-in-out infinite alternate}
+@keyframes orbDrift{from{transform:translate(0,0)}to{transform:translate(72px,42px)}}
+.dhikr-marquee{position:relative;overflow:hidden;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:20px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.dhikr-track{display:flex;width:max-content;animation:marquee 48s linear infinite}
+.dhikr-marquee:hover .dhikr-track{animation-play-state:paused}
+.dhikr-track span{font-family:'Amiri',serif;font-size:1.6rem;color:var(--gold);opacity:.55;padding:0 36px;position:relative;white-space:nowrap}
+.dhikr-track span::after{content:"\2726";position:absolute;right:-8px;top:50%;transform:translateY(-50%) scale(.55);opacity:.55;font-family:'Poppins',sans-serif}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media(max-width:760px){.dhikr-track span{font-size:1.12rem;padding:0 22px}}
+.nav-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--em),var(--gold));border-radius:0 2px 2px 0;transition:width .12s linear;z-index:60}
+.btn-primary,.btn-gold{position:relative;overflow:hidden}
+.btn-primary::before,.btn-gold::before{content:"";position:absolute;top:-25%;left:-80%;width:50%;height:150%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-22deg);transition:left .65s ease}
+.btn-primary:hover::before,.btn-gold:hover::before{left:145%}
+.feat,.dl-card{overflow:hidden}
+.feat::after,.dl-card::after{content:"";position:absolute;top:0;left:-90%;width:55%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-20deg);transition:left .7s ease}
+.feat:hover::after,.dl-card:hover::after{left:140%}
+.feat .ic{transition:transform .3s ease}
+.feat:hover .ic{transform:translateY(-3px) scale(1.06)}
+.btn[disabled]{position:relative;overflow:hidden}
+.btn[disabled]::after{content:"";position:absolute;inset:0;pointer-events:none;animation:sheenPulse 3.4s ease-in-out infinite;
+  background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.09) 50%,transparent 68%)}
+@keyframes sheenPulse{0%,100%{transform:translateX(-110%)}50%{transform:translateX(110%)}}
+.arch-logo,.arch-moon{transition:transform .45s ease-out;will-change:transform}
+.arch-moon{transform:translate(calc(-50% + var(--px,0px)*0.9),calc(var(--py,0px)*0.9))}
+.arch-logo{transform:translate(calc(-50% + var(--px,0px)*0.5),calc(var(--py,0px)*0.5))}
+.arch .wp{transform:translate(calc(var(--px,0px)*-0.8),calc(var(--py,0px)*-0.8)) scale(1.06);transition:transform .6s ease-out}
+@media (prefers-reduced-motion:reduce){
+  .dhikr-track,.hero::before,.btn[disabled]::after{animation:none}
+  .zd-page:target,#pg-home{animation:none}
+}
+</style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}.nav{background:var(--navbg)!important;border-bottom-color:var(--line)!important}</style></noscript></head>
+<body data-theme="dark">
+
+<!-- ============ HEADER ============ -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#pg-home">
+      <img class="lg-dark" src="img/logo-wood.png" alt="Zikir Desk logo">
+      <img class="lg-light" src="img/logo-gold.png" alt="Zikir Desk logo" style="display:none">
+      <b>Zikir&nbsp;<span>Desk</span></b>
+    </a>
+    <input type="checkbox" id="nav-tgl">
+    <label class="burger" for="nav-tgl" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </label>
+    <ul class="nav-links">
+      <li><a href="#pg-home" class="nl">Home</a></li>
+      <li><a href="#pg-features" class="nl">Features</a></li>
+      <li><a href="#pg-download" class="nl">Download</a></li>
+      <li><a href="#pg-about" class="nl">About</a></li>
+      <li><a href="#pg-contact" class="nl">Contact</a></li>
+      <li class="m-only"><a href="#pg-login" class="nl">Sign In</a></li><li class="m-only"><a href="#pg-signup" class="nl">Sign Up</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="#pg-login" style="color:var(--txt)">Sign In</a>
+      <a class="btn btn-primary btn-sm" href="#pg-signup">Sign Up</a>
+    </div>
+  </div>
+<div class="nav-progress" aria-hidden="true"></div></header>
+
+<!-- ============ FEATURES ============ -->
+<section class="zd-page" id="pg-features">
+  <div class="section">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow">Features</span>
+        <h2 class="sec-title">Everything a mindful day needs</h2>
+        <p class="sec-sub">Zikir Desk keeps your daily dhikr organised, your focus protected and your progress visible — beautifully, on every device you own.</p>
+      </div>
+      <div class="feat-grid" style="margin-top:52px">
+        <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Zikr Counter</h3><p>A calm one-tap counter with 33×, 100× and custom targets. Sounds, vibration and a living progress ring keep every tasbih present.</p></div>
+        <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><h3>Prayer Focus</h3><p>Enter a distraction-free prayer mode for a chosen duration. Screen lock, gentle reminders and a dedicated khushu timer.</p></div>
+        <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div><h3>Analytics</h3><p>Weekly and monthly charts of your zikr, streaks and focus time. See your rhythm, not just your numbers.</p></div>
+        <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10h8M8 14h5"/></svg></div><h3>Smart Desktop Widget</h3><p>A floating, always-available zikr widget on your PC. Count without leaving your work, then return to the full app.</p></div>
+        <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="13" height="14" rx="2"/><rect x="16" y="8" width="6" height="8" rx="2"/></svg></div><h3>Multi-Platform</h3><p>Windows, macOS, Linux, Android and the web — one design language, emerald and gold, dark and light, everywhere.</p></div>
+        <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.5A3.75 3.75 0 0 0 6.5 19z"/></svg></div><h3>One-Account Sync</h3><p>Sign in with the same account on PC, mobile and web and your counts, history and settings follow you automatically.</p></div>
+      </div>
+      <div class="stats" style="margin-top:54px">
+        <div class="stat rv"><b>5</b><span>Platforms supported</span></div>
+        <div class="stat rv"><b>3</b><span>Languages — English, Bangla, Urdu</span></div>
+        <div class="stat rv"><b>100%</b><span>Offline counting, no internet needed</span></div>
+        <div class="stat rv"><b>1</b><span>Account across every device</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="zd-page" id="pg-download">
+  <div class="section">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow">Download</span>
+        <h2 class="sec-title">Get Zikir Desk on your device</h2>
+        <p class="sec-sub">Native PC software and a mobile app, from the same account. Install, sign in once, and your history arrives with you.</p>
+      </div>
+      <div class="dl-grid" style="margin-top:52px">
+        <div class="dl-card rv">
+          <div class="dl-head"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.7-1.1v7.4H3zM11.6 4.2L21 3v8.8h-9.4zM3 12.6h7.7v7.4L3 18.9zM11.6 12.6H21V21l-9.4-1.3z"/></svg></div><div><b>Windows</b><span>Windows 10 / 11 · 64-bit</span></div></div>
+          <div class="dl-meta"><span class="chip gold">v1.0.0</span><span class="chip">Installer .exe</span><span class="chip">~10 MB</span></div>
+          <p>The full desktop experience: live counter, prayer focus, analytics, floating widget and offline voice counting.</p>
+          <button class="btn btn-primary" id="dl-windows" disabled>Download for Windows<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></button>
+        </div>
+        <div class="dl-card rv">
+          <div class="dl-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><div><b>Android</b><span>Android 8.0 and newer</span></div></div>
+          <div class="dl-meta"><span class="chip gold">v1.0.0</span><span class="chip">APK</span><span class="chip">~15 MB</span></div>
+          <p>The mobile companion with the same account. Count on the move, and everything merges with your desktop history.</p>
+          <button class="btn btn-primary" id="dl-android" disabled>Download APK<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></button>
+        </div>
+        <div class="dl-card rv">
+          <div class="dl-head"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.7 12.4c0-2 1.6-3 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2 2.5 2 1 0 1.4-.6 2.6-.6s1.6.6 2.6.6 1.8-1 2.4-2c.8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.1zM14.9 6.4c.5-.7.9-1.6.8-2.6-.8 0-1.8.6-2.4 1.3-.5.6-.9 1.6-.8 2.5.9.1 1.9-.5 2.4-1.2z"/></svg></div><div><b>macOS</b><span>macOS 12 and newer</span></div></div>
+          <div class="dl-meta"><span class="chip gold">v1.0.0</span><span class="chip">.dmg</span></div>
+          <p>Designed for the Mac menu bar and full-window use alike. Universal build for Apple silicon and Intel.</p>
+          <button class="btn btn-ghost" id="dl-macos" disabled>Download for macOS</button>
+        </div>
+        <div class="dl-card rv">
+          <div class="dl-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h5v5"/><path d="M19.5 4l-6 6"/><path d="M19.5 14v4.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 18.5v-13A1.5 1.5 0 0 1 5.5 4H10"/></svg></div><div><b>Web App</b><span>Any modern browser</span></div></div>
+          <div class="dl-meta"><span class="chip em">Always current</span><span class="chip">No install</span></div>
+          <p>The lightest way to start: open Zikir Desk in your browser, sign in with the same account, and continue where you left off.</p>
+          <button class="btn btn-gold" id="dl-webapp" disabled>Coming soon</button>
+        </div>
+      </div>
+      <div class="dl-note rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+        <div>The Windows installer and Android APK for v1.0.0 are in final testing and will be published here first. This page is their official home — bookmark it.</div>
+      </div>
+      <div class="sync-steps" style="max-width:720px;margin:44px auto 0">
+        <div class="step rv"><span class="no">1</span><div><b>Install the app</b><p>Download Zikir Desk for your platform, or open the web app.</p></div></div>
+        <div class="step rv"><span class="no">2</span><div><b>Create one account</b><p>Sign up once — use the same email on your PC, phone and the website.</p></div></div>
+        <div class="step rv"><span class="no">3</span><div><b>Your history follows you</b><p>Counts, custom zikrs, streaks and settings sync automatically across every signed-in device.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="zd-page" id="pg-about">
+  <div class="section">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="rv">
+          <span class="eyebrow">About</span>
+          <h2 class="sec-title">A modern spiritual productivity tool</h2>
+          <p class="sec-sub" style="margin-top:16px">Zikir Desk is built for people whose days live on computers and phones, but whose hearts still need stillness. It turns dhikr into a quiet, beautiful habit: count with one tap, protect the moments that matter, and watch a year of consistency grow.</p>
+          <div class="about-points">
+            <div class="ap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Calm by design.</b> Emerald and gold, dark and light themes, nothing loud, nothing distracting.</div></div>
+            <div class="ap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Yours first.</b> Counting works fully offline. Sync is optional, private and tied to your account.</div></div>
+            <div class="ap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><b>Crafted, not generated.</b> Every screen across PC, mobile and web follows one human design language.</div></div>
+          </div>
+          <div class="hero-btns" style="margin-top:32px"><a class="btn btn-primary" href="#pg-download">Download Zikir Desk</a><a class="btn btn-ghost" href="#pg-features">Explore features</a></div>
+        </div>
+        <div class="rv">
+          <h3 style="font-size:1.05rem;margin-bottom:14px;color:var(--gold)">Roadmap</h3>
+          <div class="road">
+            <div class="road-row"><span class="tag live">Live</span><div>Desktop app (Windows) · counter, focus, analytics, widget</div></div>
+            <div class="road-row"><span class="tag live">Live</span><div>Three languages: English, Bangla, Urdu</div></div>
+            <div class="road-row"><span class="tag live">Live</span><div>One-account cloud sync across devices</div></div>
+            <div class="road-row"><span class="tag soon">Soon</span><div>Android &amp; macOS releases of v1.0.0</div></div>
+            <div class="road-row"><span class="tag soon">Soon</span><div>Offline voice counting in Bangla (bn-BD)</div></div>
+            <div class="road-row"><span class="tag soon">Soon</span><div>Monthly PDF report of your year of zikr</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="zd-page" id="pg-contact">
+  <div class="section">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow">Contact</span>
+        <h2 class="sec-title">We'd love to hear from you</h2>
+        <p class="sec-sub">Questions about the app, your account or sync? Send a note and we'll reply personally.</p>
+      </div>
+      <div class="contact-grid" style="margin-top:48px">
+        <div class="contact-card rv">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <h3>Email</h3><p>For support, feedback and partnership enquiries.</p>
+          <p style="margin-top:12px"><a class="mail" href="mailto:support@zikirdesk.app">support@zikirdesk.app</a></p>
+        </div>
+        <div class="contact-card rv">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg></div>
+          <h3>Replies</h3><p>We read everything and usually reply within one working day, in English or Bangla — whichever you write in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section class="zd-page" id="pg-login">
+  <div class="auth-wrap">
+    <aside class="auth-brand">
+      <div class="ab-inner">
+        <div class="logo-halo"><img class="logo" src="img/logo-wood.png" alt="Zikir Desk"></div>
+        <div class="bt"><b>Zikir&nbsp;<span>Desk</span></b><span class="tag2">Count · Focus · Grow</span></div>
+        <div class="ornament"><span></span><i></i><span></span></div>
+        <div class="verse-card ayah" id="login-ayah"><div class="vp"></div></div>
+        <div class="verse-card hadith" id="login-hadith"><div class="vp"></div></div>
+        <span class="verse-label">Words of Dhikr</span>
+      </div>
+      <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </aside>
+    <div class="auth-form-side">
+        <svg class="farch" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#F0D77B" stroke-width="1.1"><path d="M12 138 L12 52 Q12 12 50 12 Q88 12 88 52 L88 138"/><path d="M24 138 L24 56 Q24 26 50 26 Q76 26 76 56 L76 138"/><circle cx="50" cy="6" r="3.4"/><line x1="12" y1="62" x2="88" y2="62"/></g></svg>
+            <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="as">Sign in with your Zikir Desk account — the same one you use on PC and mobile.</p>
+        <form id="loginForm" autocomplete="on">
+          <div class="field"><label for="li-email">Email</label><input id="li-email" type="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="li-pass">Password</label><input id="li-pass" type="password" placeholder="••••••••" required minlength="6"></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:8px" type="submit">Sign In</button>
+          <div class="auth-msg" id="login-msg"></div>
+        </form>
+        <div class="auth-alt">New to Zikir Desk? <a href="#pg-signup">Create an account</a></div>
+        <span class="demo-badge" id="login-mode-badge">Local preview mode — connect your cloud to sync</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNUP ============ -->
+<section class="zd-page" id="pg-signup">
+  <div class="auth-wrap">
+    <aside class="auth-brand">
+      <div class="ab-inner">
+        <div class="logo-halo"><img class="logo" src="img/logo-wood.png" alt="Zikir Desk"></div>
+        <div class="bt"><b>Zikir&nbsp;<span>Desk</span></b><span class="tag2">Count · Focus · Grow</span></div>
+        <div class="ornament"><span></span><i></i><span></span></div>
+        <div class="verse-card ayah" id="signup-ayah"><div class="vp"></div></div>
+        <div class="verse-card hadith" id="signup-hadith"><div class="vp"></div></div>
+        <span class="verse-label">Words of Dhikr</span>
+      </div>
+      <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </aside>
+    <div class="auth-form-side">
+        <svg class="farch" viewBox="0 0 100 140" aria-hidden="true"><g fill="none" stroke="#F0D77B" stroke-width="1.1"><path d="M12 138 L12 52 Q12 12 50 12 Q88 12 88 52 L88 138"/><path d="M24 138 L24 56 Q24 26 50 26 Q76 26 76 56 L76 138"/><circle cx="50" cy="6" r="3.4"/><line x1="12" y1="62" x2="88" y2="62"/></g></svg>
+            <div class="auth-card">
+        <h2>Create your account</h2>
+        <p class="as">One account for PC, mobile and web. Your zikr history follows you everywhere.</p>
+        <form id="signupForm">
+          <div class="field"><label for="su-name">Name</label><input id="su-name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="su-email">Email</label><input id="su-email" type="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="su-pass">Password</label><input id="su-pass" type="password" placeholder="At least 6 characters" required minlength="6"></div>
+          <button class="btn btn-primary" style="width:100%;margin-top:8px" type="submit">Create Account</button>
+          <div class="auth-msg" id="signup-msg"></div>
+        </form>
+        <div class="auth-alt">Already have an account? <a href="#pg-login">Sign in</a></div>
+        <span class="demo-badge" id="signup-mode-badge">Local preview mode — connect your cloud to sync</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACCOUNT ============ -->
+<section class="zd-page" id="pg-account">
+  <div class="section">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow">My Zikir</span>
+        <h2 class="sec-title">Your synced dashboard</h2>
+        <p class="sec-sub">Everything you've counted, from every device signed in with this account.</p>
+      </div>
+      <div class="acct-grid" style="margin-top:48px">
+        <div class="acct-user rv">
+          <div class="avatar" id="ac-avatar">Z</div>
+          <h3 id="ac-name">Not signed in</h3>
+          <div class="mail" id="ac-mail">—</div>
+          <div style="margin-top:18px"><span class="chip" id="ac-mode">Local preview</span></div>
+          <div class="acct-actions">
+            <a class="btn btn-ghost btn-sm" href="#pg-login">Sign in</a>
+            <button class="btn btn-ghost btn-sm" id="ac-signout" style="display:none">Sign out</button>
+          </div>
+          <div class="mini-note" id="cloud-setup-note">To enable true cross-device sync, connect a Firebase project with the same configuration your apps use. Sign-up here will then create accounts in the very same pool.</div>
+        </div>
+        <div class="sync-box rv">
+          <div class="sync-status"><span class="dot" id="sync-dot"></span><span id="sync-label">Waiting for sign-in</span></div>
+          <div class="kv"><span>Active zikr</span><b id="k-active">—</b></div>
+          <div class="kv"><span>Total counted</span><b id="k-total">—</b></div>
+          <div class="kv"><span>Zikr in your library</span><b id="k-catalog">—</b></div>
+          <div class="kv"><span>History entries</span><b id="k-history">—</b></div>
+          <div class="kv"><span>Language</span><b id="k-lang">—</b></div>
+          <div class="kv"><span>Last synced</span><b id="k-updated">—</b></div>
+          <div class="mini-note">Counts and history stay on the device until you sign in — then they merge, so nothing is lost on first login.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOME (last for :target) ============ -->
+<section class="zd-page" id="pg-home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">A modern spiritual productivity tool</span>
+          <h1>Zikir Desk<span class="hl">.</span><br>Your Daily Zikr Companion</h1>
+          <p class="hero-sub">Track your zikr, protect your focus, and live a more peaceful life — on your PC, your phone and the web.
+            <span class="bnline">Your counts, your focus, your peace — one account, on every device.</span></p>
+          <div class="hero-btns">
+            <a class="btn btn-primary" href="#pg-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download Now</a>
+            <a class="btn btn-ghost" href="#pg-features">Learn More</a>
+          </div>
+          <div class="hero-badges">
+            <span class="chip em">One account, every device</span>
+            <span class="chip">Works fully offline</span>
+            <span class="chip">EN · BN · UR</span>
+          </div>
+        </div>
+        <div class="arch-wrap">
+          <div class="arch" role="button" tabindex="0" aria-label="Try the live dhikr counter: tap to count">
+            <svg class="arch-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a9 9 0 1 0 10.8 10.8z"/></svg>
+            <svg class="lantern l1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3h6M12 3v3M8 9a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0z"/><path d="M12 17v2M10 21h4"/></svg>
+            <svg class="lantern l2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 3h6M12 3v3M8 9a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0z"/><path d="M12 17v2M10 21h4"/></svg>
+            <img class="arch-logo" src="img/logo-wood.png" alt="Zikir Desk">
+            <img class="wp" src="img/hero-wallpaper.jpg" alt="Mosque at twilight">
+            <svg class="arch-beads" aria-hidden="true"><path d=""/></svg>
+            <div class="demo-pill"><span class="ar">سُبْحَانَ اللَّهِ</span><b>0 / 33</b></div>
+            <div class="demo-hint">Tap the arch &middot; try a live dhikr</div>
+          </div>
+          <div class="float-chip fc1"><span class="ic" style="background:var(--emsoft);color:var(--em)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div><b>2,480</b><span>Today's zikr</span></div></div>
+          <div class="float-chip fc2"><span class="ic" style="background:var(--goldsoft);color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span><div><b>45 days</b><span>Streak</span></div></div>
+          <div class="float-chip fc3"><span class="ic" style="background:var(--emsoft);color:var(--em)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg></span><div><b>2h 15m</b><span>Focus time</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dhikr-marquee" aria-hidden="true"><div class="dhikr-track"><span>سُبْحَانَ اللَّهِ</span><span>الْحَمْدُ لِلَّهِ</span><span>اللَّهُ أَكْبَرُ</span><span>لَا إِلَٰهَ إِلَّا اللَّهُ</span><span>أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</span><span>لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</span><span>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</span><span>سُبْحَانَ اللَّهِ الْعَظِيمِ</span><span>سُبْحَانَ اللَّهِ</span><span>الْحَمْدُ لِلَّهِ</span><span>اللَّهُ أَكْبَرُ</span><span>لَا إِلَٰهَ إِلَّا اللَّهُ</span><span>أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</span><span>لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</span><span>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</span><span>سُبْحَانَ اللَّهِ الْعَظِيمِ</span></div></div>
+<div class="section tint">
+    <div class="wrap">
+      <div class="sync-grid">
+        <div class="rv">
+          <span class="eyebrow">Same ID, every device</span>
+          <h2 class="sec-title">One account.<br>Your zikr everywhere.</h2>
+          <p class="sec-sub" style="margin-top:14px">Create your account once. Sign in on the PC software, the mobile app or this website with the same email — and your counts, custom zikrs and history merge automatically. Nothing to export, nothing to import.</p>
+          <div class="sync-steps">
+            <div class="step"><span class="no">1</span><div><b>Create account</b><p>Here on the website, or inside the app — either works.</p></div></div>
+            <div class="step"><span class="no">2</span><div><b>Sign in on every device</b><p>Same email, same password, everywhere.</p></div></div>
+            <div class="step"><span class="no">3</span><div><b>History syncs silently</b><p>Today's 2,480 on desktop shows as 2,480 on your phone tonight.</p></div></div>
+          </div>
+          <div class="hero-btns"><a class="btn btn-primary" href="#pg-signup">Create free account</a><a class="btn btn-ghost" href="#pg-download">Get the apps</a></div>
+        </div>
+        <div class="sync-diagram rv">
+          <div class="sync-nodes">
+            <div class="sync-node"><span class="ic" style="background:var(--emsoft);color:var(--em)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.7-1.1v7.4H3zM11.6 4.2L21 3v8.8h-9.4zM3 12.6h7.7v7.4L3 18.9zM11.6 12.6H21V21l-9.4-1.3z"/></svg></span><div>PC Software<small>Windows · macOS · Linux</small></div></div>
+            <div class="sync-node"><span class="ic" style="background:var(--goldsoft);color:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div>Mobile App<small>Android · iOS</small></div></div>
+            <div class="sync-node"><span class="ic" style="background:var(--emsoft);color:var(--em)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></span><div>Website &amp; Web App<small>Any browser</small></div></div>
+          </div>
+          <div class="sync-link"></div>
+          <div class="sync-hub"><img src="img/logo-tile-64.png" alt="Zikir Desk"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow">Highlights</span>
+        <h2 class="sec-title">Built around a few quiet habits</h2>
+      </div>
+      <div class="feat-grid" style="margin-top:48px">
+        <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Live counter</h3><p>Tap, or let the offline voice counter listen. 33×, 100×, custom targets with gentle completion chimes.</p></div>
+        <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Focus analytics</h3><p>Daily bars, weekly rhythm, streak calendar. Your consistency, visible at a glance.</p></div>
+        <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16M8 13h8"/></svg></div><h3>Zikr library</h3><p>Morning &amp; evening adhkar, Quranic verses, personal additions — each with its own counter and target.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img id="foot-logo" src="img/logo-wood.png" alt="Zikir Desk">
+        <p>Zikir Desk — a modern spiritual productivity tool. Count your dhikr, protect your focus, grow quietly.</p>
+      </div>
+      <div class="foot-col"><b>Product</b><a href="#pg-features">Features</a><a href="#pg-download">Download</a><a href="#pg-about">About</a><a href="#pg-about">Roadmap</a></div>
+      <div class="foot-col"><b>Account</b><a href="#pg-login">Sign in</a><a href="#pg-signup">Create account</a><a href="#pg-account">My zikr</a></div>
+      <div class="foot-col"><b>Support</b><a href="#pg-contact">Contact</a><a href="#pg-download">Install guide</a><a href="mailto:support@zikirdesk.app">support@zikirdesk.app</a></div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Zikir Desk. All rights reserved.</span>
+      <span>Count · Focus · Grow</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   ZIKIR DESK site runtime
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ---- Download links: paste real release URLs here when builds land ---- */
+var ZIKR_DOWNLOADS = {
+  windows:{ url:"", ver:"1.0.0" },
+  android:{ url:"", ver:"1.0.0" },
+  macos:{ url:"", ver:"1.0.0" }
+};
+function applyDownloads(){
+  var map={windows:"dl-windows",android:"dl-android",macos:"dl-macos"};
+  Object.keys(map).forEach(function(k){
+    var btn=document.getElementById(map[k]); if(!btn)return;
+    var d=ZIKR_DOWNLOADS[k];
+    if(d&&d.url){ btn.disabled=false; btn.removeAttribute("title");
+      btn.addEventListener("click",function(){ window.open(d.url,"_blank"); });
+    } else { btn.textContent="Coming soon"; }
+  });
+}
+
+/* ---- theme ---- */
+var themeBtn=document.getElementById("themeBtn");
+function applyTheme(t){
+  document.body.setAttribute("data-theme",t);
+  try{localStorage.setItem("zd_site_theme",t);}catch(e){}
+  var moon=document.getElementById("ic-moon"),sun=document.getElementById("ic-sun");
+  if(moon&&sun){moon.style.display=t==="dark"?"block":"none";sun.style.display=t==="dark"?"none":"block";}
+  document.querySelectorAll(".lg-dark").forEach(function(i){i.style.display=t==="dark"?"block":"none";});
+  document.querySelectorAll(".lg-light").forEach(function(i){i.style.display=t==="dark"?"none":"block";});
+  var fl=document.getElementById("foot-logo"); if(fl)fl.src=t==="dark"?"img/logo-wood.png":"img/logo-gold.png";
+  document.querySelectorAll(".auth-brand img.logo").forEach(function(i){i.src=t==="dark"?"img/logo-wood.png":"img/logo-gold.png";});
+}
+applyTheme((function(){try{return localStorage.getItem("zd_site_theme")||"dark";}catch(e){return "dark";}})());
+if(themeBtn)themeBtn.addEventListener("click",function(){
+  applyTheme(document.body.getAttribute("data-theme")==="dark"?"light":"dark");
+});
+
+/* ---- nav active state + menu close ---- */
+function refreshNav(){
+  var h=location.hash||"#pg-home";
+  document.querySelectorAll(".nav-links a").forEach(function(a){
+    a.classList.toggle("on",a.getAttribute("href")===h);
+  });
+  var t=document.getElementById("nav-tgl"); if(t)t.checked=false;
+}
+function navState(){
+  var h=location.hash||"#pg-home";
+  var auth=(h==="#pg-login"||h==="#pg-signup");
+  var n=document.querySelector(".nav");
+  if(n)n.classList.toggle("solid",auth||window.scrollY>24);
+}
+window.addEventListener("scroll",navState,{passive:true});
+window.addEventListener("hashchange",function(){refreshNav();window.scrollTo(0,0);navState();setTimeout(function(){window.scrollTo(0,0);navState();},80);setTimeout(function(){window.scrollTo(0,0);navState();},200);});
+navState();
+refreshNav();
+
+/* ---- reveal on scroll ---- */
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e,si){ if(e.isIntersecting){ e.target.style.transitionDelay=(si*80)+"ms"; e.target.classList.add("in"); io.unobserve(e.target); setTimeout(function(){ e.target.style.transitionDelay=""; },1300); } });
+  },{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
+}else{
+  document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in");});
+}
+setTimeout(function(){
+  document.querySelectorAll(".rv:not(.in)").forEach(function(el){el.classList.add("in");});
+},2600);
+
+/* ---- rotating verses (height-locked, no layout jitter) ---- */
+var QURAN_POOL=[
+  {a:"فَاذْكُرُونِي أَذْكُرْكُمْ",t:"Fadhkuruni adhkurkum",m:"\u201CSo remember Me; I will remember you.\u201D",s:"Qur\u2019an · Al-Baqarah 2:152"},
+  {a:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",t:"Ala bi-dhikrillahi tatma\u2019innul-qulub",m:"\u201CVerily, in the remembrance of Allah do hearts find rest.\u201D",s:"Qur\u2019an · Ar-Ra\u2019d 13:28"},
+  {a:"وَاذْكُرْ رَبَّكَ كَثِيرًا",t:"Wadhkur rabbaka kathira",m:"\u201CAnd remember your Lord much.\u201D",s:"Qur\u2019an · Aal-e-Imran 3:41"},
+  {a:"اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا",t:"Udhkurullaha dhikran kathira",m:"\u201CO you who believe, remember Allah with much remembrance.\u201D",s:"Qur\u2019an · Al-Ahzab 33:41"},
+  {a:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",t:"Fa-inna ma\u2019al-usri yusra",m:"\u201CFor indeed, with hardship comes ease.\u201D",s:"Qur\u2019an · Ash-Sharh 94:5"},
+  {a:"وَإِلَىٰ رَبِّكَ فَارْغَب",t:"Wa ila rabbika farghab",m:"\u201CAnd to your Lord turn with longing.\u201D",s:"Qur\u2019an · Ash-Sharh 94:8"}
+];
+var HADITH_POOL=[
+  {a:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",t:"Subhanallahi wa bihamdih",m:"\u201CGlory be to Allah and praise be to Him\u201D \u2014 said a hundred times a day, sins fall away like the foam of the sea.",s:"Sahih Muslim 2691"},
+  {a:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",t:"Subhanallahi wa bihamdih, Subhanallahil-Azim",m:"\u201CTwo words light on the tongue, heavy on the scale, beloved to the Most Merciful.\u201D",s:"Sahih al-Bukhari 6682"},
+  {a:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",t:"La hawla wa la quwwata illa billah",m:"\u201CA treasure from the treasures of Paradise.\u201D",s:"Sahih al-Bukhari 6384"},
+  {a:"مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُهُ كَالْحَيِّ وَالْمَيِّتِ",t:"...",m:"\u201CThe one who remembers his Lord and the one who does not are like the living and the dead.\u201D",s:"Sahih al-Bukhari 6044"},
+  {a:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",t:"Astaghfirullah wa atubu ilayh",m:"\u201CThe Prophet (peace be upon him) sought forgiveness more than seventy times a day.\u201D",s:"Sahih al-Bukhari 6407"},
+  {a:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",t:"Allahumma salli ala Muhammad",m:"\u201CWhoever sends one blessing upon me, Allah sends ten upon him.\u201D",s:"Sahih Muslim 408"}
+];
+var ROT=[];
+function VerseRotator(id,pool,period,initialDelay){
+  var card=document.getElementById(id); if(!card)return;
+  var vp=card.querySelector(".vp"), busy=false, last=-1;
+  var idx=Math.floor(Math.random()*pool.length);
+  function html(it){return '<div class="va">'+it.a+'</div>'+(it.t?'<div class="vt2">'+it.t+'</div>':"")+'<div class="vt">'+it.m+'</div><div class="vs">'+it.s+'</div>';}
+  function lock(){
+    var max=0;
+    pool.forEach(function(it){ vp.innerHTML=html(it); vp.style.visibility="hidden"; max=Math.max(max,vp.offsetHeight); });
+    vp.style.visibility=""; card.style.minHeight=(max+32)+"px";
+    last=idx; vp.innerHTML=html(pool[idx]);
+  }
+  function swap(){
+    if(busy)return; busy=true;
+    vp.classList.add("swapping");
+    setTimeout(function(){
+      var n; do{ n=Math.floor(Math.random()*pool.length); }while(pool.length>1&&n===last);
+      idx=n; last=n; vp.innerHTML=html(pool[n]); vp.classList.remove("swapping");
+      setTimeout(function(){ busy=false; },900);
+    },720);
+  }
+  if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ setTimeout(lock,60); }); } else { setTimeout(lock,500); }
+  setTimeout(function(){ setInterval(swap,period); },initialDelay);
+  ROT.push({card:card,vp:vp,pool:pool,idx:function(){return idx;},relock:function(){ lock(); }});
+}
+function relockVisible(){
+  ROT.forEach(function(r){
+    if(r.card.offsetWidth>0){ r.card.style.minHeight=""; r.relock(); }
+  });
+}
+window.addEventListener("hashchange",function(){ setTimeout(relockVisible,150); });
+setTimeout(relockVisible,900);
+VerseRotator("login-ayah",QURAN_POOL,10000,3600);
+VerseRotator("login-hadith",HADITH_POOL,12000,8400);
+VerseRotator("signup-ayah",QURAN_POOL,10500,4800);
+VerseRotator("signup-hadith",HADITH_POOL,12500,9600);
+
+/* ============================================================
+   ACCOUNTS — same-ID across website / PC / mobile
+   Uses Firebase Auth + Firestore when a config is present
+   (the SAME project the Zikir Desk apps use). Without a
+   config the site runs in local preview mode so everything
+   is still explorable.
+   ============================================================ */
+var ZIKR_FIREBASE_CONFIG = null; /* paste the app's Firebase config here, e.g.
+  ZIKR_FIREBASE_CONFIG = { apiKey:"...", authDomain:"...", projectId:"...", appId:"..." }; */
+
+var CFG_KEY="zikr_desk_firebase_config_v1"; /* same key the apps use */
+var SESSION_KEY="zd_web_session_v1";
+var LOCAL_ACC_KEY="zd_local_accounts_v1";
+var LOCAL_DATA_KEY="zd_local_data_v1";
+
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null;} }
+function readCfg(){
+  if(ZIKR_FIREBASE_CONFIG&&ZIKR_FIREBASE_CONFIG.apiKey) return ZIKR_FIREBASE_CONFIG;
+  try{ var raw=store(CFG_KEY); if(raw){ var o=JSON.parse(raw); if(o&&o.apiKey&&o.projectId) return o; } }catch(e){}
+  return null;
+}
+function hasFirebase(){ return !!readCfg(); }
+function readJSON(k){ try{ var r=store(k); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function session(){ return readJSON(SESSION_KEY); }
+
+var fb={ loaded:false, auth:null, db:null, loading:false, user:null };
+function loadFirebase(done){
+  if(fb.loaded){done();return;}
+  if(fb.loading){return;} fb.loading=true;
+  var head=document.head;
+  var s1=document.createElement("script"); s1.src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js";
+  var s2=document.createElement("script"); s2.src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js";
+  var s3=document.createElement("script"); s3.src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js";
+  var n=0; function next(){ n++; if(n===3){ firebase.initializeApp(readCfg()); fb.auth=firebase.auth(); fb.db=firebase.firestore(); fb.loaded=true; fb.loading=false; done(); } }
+  [s1,s2,s3].forEach(function(s){ s.onload=next; s.onerror=next; head.appendChild(s); });
+}
+function demoAccounts(){ return readJSON(LOCAL_ACC_KEY)||{}; }
+function demoData(){ return readJSON(LOCAL_DATA_KEY)||{}; }
+
+/* ---- dashboard rendering ---- */
+function initials(name){ return (name||"Z").trim().charAt(0).toUpperCase(); }
+function fmtTotal(n){ return n>=1000?n.toLocaleString("en-US"):String(n); }
+function renderAccount(user,data,mode){
+  var av=document.getElementById("ac-avatar"), nm=document.getElementById("ac-name"),
+      ml=document.getElementById("ac-mail"), md=document.getElementById("ac-mode"),
+      so=document.getElementById("ac-signout"), dot=document.getElementById("sync-dot"),
+      sl=document.getElementById("sync-label"), note=document.getElementById("cloud-setup-note");
+  var signed=!!user;
+  av.textContent=signed?initials(user.displayName||user.email):"Z";
+  nm.textContent=signed?(user.displayName||"Zikir friend"):"Not signed in";
+  ml.textContent=signed?(user.email||"—"):"—";
+  md.textContent=mode==="cloud"?"Cloud account · same ID on all devices":(signed?"Local preview account":"Local preview");
+  so.style.display=signed?"inline-flex":"none";
+  if(signed){
+    if(data){
+      dot.className="dot on"; sl.textContent="Synced";
+      var zikr=data.zikr||{};
+      var total=0; var ac=zikr.activeCounts||{};
+      Object.keys(ac).forEach(function(k){ total+=Number(ac[k])||0; });
+      var active=(zikr.catalog||[]).find(function(z){ return z.id===zikr.activeZikrId; });
+      document.getElementById("k-active").textContent=active?(active.title||active.name||"—"):"—";
+      document.getElementById("k-total").textContent=fmtTotal(total);
+      document.getElementById("k-catalog").textContent=String((zikr.catalog||[]).length);
+      document.getElementById("k-history").textContent=String((zikr.history||[]).length);
+      document.getElementById("k-lang").textContent=({en:"English",bn:"Bangla",ur:"Urdu"})[data.language]||data.language||"—";
+      document.getElementById("k-updated").textContent=data.updatedAt?new Date(data.updatedAt).toLocaleString():"—";
+    }else{
+      dot.className="dot warn"; sl.textContent="Signed in · no synced data yet";
+      ["k-active","k-total","k-catalog","k-history","k-lang","k-updated"].forEach(function(id){document.getElementById(id).textContent="—";});
+    }
+    if(mode==="cloud"&&note) note.textContent="Signed in from the same account pool your PC and mobile apps use. Data shown is read live from the cloud document users/{uid}/appData/zikrDeskState.";
+  }else{
+    dot.className="dot"; sl.textContent="Waiting for sign-in";
+    ["k-active","k-total","k-catalog","k-history","k-lang","k-updated"].forEach(function(id){document.getElementById(id).textContent="—";});
+  }
+  document.querySelectorAll("#login-mode-badge,#signup-mode-badge").forEach(function(b){
+    b.textContent=mode==="cloud"?"Cloud connected — accounts sync across all devices":"Local preview mode — connect your cloud to sync";
+  });
+}
+function showDashboard(){
+  var s=session();
+  if(!s){ renderAccount(null,null,hasFirebase()?"cloud":"local"); return; }
+  if(s.mode==="cloud"&&hasFirebase()){
+    loadFirebase(function(){
+      fb.auth.onAuthStateChanged(function(u){
+        if(!u){ renderAccount(null,null,"cloud"); return; }
+        renderAccount({uid:u.uid,email:u.email,displayName:u.displayName},null,"cloud");
+        fb.db.collection("users").doc(u.uid).collection("appData").doc("zikrDeskState").get().then(function(snap){
+          if(snap.exists) renderAccount({uid:u.uid,email:u.email,displayName:u.displayName},snap.data(),"cloud");
+        }).catch(function(){});
+      });
+    });
+  }else{
+    var d=demoData()[s.uid]||null;
+    renderAccount(s,d,"local");
+  }
+}
+function goAccount(){ location.hash="#pg-account"; setTimeout(showDashboard,80); }
+
+/* ---- forms ---- */
+function msg(id,ok,text){ var m=document.getElementById(id); if(!m)return; m.className="auth-msg "+(ok?"ok":"err"); m.textContent=text; }
+var lf=document.getElementById("loginForm"), sf=document.getElementById("signupForm");
+if(lf)lf.addEventListener("submit",function(e){
+  e.preventDefault();
+  var em=document.getElementById("li-email").value.trim(), pw=document.getElementById("li-pass").value;
+  if(!em||!pw) return;
+  if(hasFirebase()){
+    loadFirebase(function(){
+      msg("login-msg",true,"Signing in…");
+      fb.auth.signInWithEmailAndPassword(em,pw).then(function(res){
+        store(SESSION_KEY,JSON.stringify({mode:"cloud",uid:res.user.uid,email:em,displayName:res.user.displayName||""}));
+        msg("login-msg",true,"Welcome back, "+(res.user.displayName||em)+"!");
+        setTimeout(goAccount,600);
+      }).catch(function(err){ msg("login-msg",false,humanAuthError(err)); });
+    });
+  }else{
+    var accs=demoAccounts();
+    if(!accs[em]){ msg("login-msg",false,"No preview account with this email yet. Create one on the Sign Up page."); return; }
+    if(accs[em].password!==pw){ msg("login-msg",false,"Wrong password for this preview account."); return; }
+    store(SESSION_KEY,JSON.stringify({mode:"local",uid:em,email:em,displayName:accs[em].name}));
+    msg("login-msg",true,"Signed in (preview mode).");
+    setTimeout(goAccount,600);
+  }
+});
+if(sf)sf.addEventListener("submit",function(e){
+  e.preventDefault();
+  var nm=document.getElementById("su-name").value.trim(),
+      em=document.getElementById("su-email").value.trim(),
+      pw=document.getElementById("su-pass").value;
+  if(!em||!pw||!nm) return;
+  if(hasFirebase()){
+    loadFirebase(function(){
+      msg("signup-msg",true,"Creating your account…");
+      fb.auth.createUserWithEmailAndPassword(em,pw).then(function(res){
+        return res.user.updateProfile({displayName:nm}).then(function(){
+          store(SESSION_KEY,JSON.stringify({mode:"cloud",uid:res.user.uid,email:em,displayName:nm}));
+          msg("signup-msg",true,"Account created — welcome, "+nm+"! Sign in with this email on PC and mobile to sync.");
+          setTimeout(goAccount,900);
+        });
+      }).catch(function(err){ msg("signup-msg",false,humanAuthError(err)); });
+    });
+  }else{
+    var accs=demoAccounts();
+    if(accs[em]){ msg("signup-msg",false,"This email already has a preview account. Sign in instead."); return; }
+    accs[em]={name:nm,password:pw}; store(LOCAL_ACC_KEY,JSON.stringify(accs));
+    var d=demoData(); d[em]={zikr:{activeCounts:{},catalog:[],history:[]},language:"en",updatedAt:Date.now()}; store(LOCAL_DATA_KEY,JSON.stringify(d));
+    store(SESSION_KEY,JSON.stringify({mode:"local",uid:em,email:em,displayName:nm}));
+    msg("signup-msg",true,"Preview account created. Connect your cloud to sync it with the apps.");
+    setTimeout(goAccount,900);
+  }
+});
+function humanAuthError(err){
+  var c=err&&err.code||"";
+  if(c.indexOf("email-already-in-use")>-1) return "This email already has an account. Sign in instead.";
+  if(c.indexOf("invalid-email")>-1) return "That email address doesn't look right.";
+  if(c.indexOf("weak-password")>-1) return "Please choose a password of at least 6 characters.";
+  if(c.indexOf("wrong-password")>-1||c.indexOf("user-not-found")>-1||c.indexOf("invalid-credential")>-1) return "Email or password is incorrect.";
+  if(c.indexOf("network")>-1) return "Network problem — please check your connection and try again.";
+  return (err&&err.message)||"Something went wrong. Please try again.";
+}
+var so=document.getElementById("ac-signout");
+if(so)so.addEventListener("click",function(){
+  try{localStorage.removeItem(SESSION_KEY);}catch(e){}
+  if(fb.loaded&&fb.auth){ fb.auth.signOut().catch(function(){}); }
+  showDashboard(); location.hash="#pg-account";
+});
+
+/* ---- mode badges on load ---- */
+function refreshBadges(){
+  var cloud=hasFirebase();
+  document.querySelectorAll("#login-mode-badge,#signup-mode-badge").forEach(function(b){
+    b.textContent=cloud?"Cloud connected — accounts sync across all devices":"Local preview mode — connect your cloud to sync";
+  });
+}
+refreshBadges(); applyDownloads();
+if(location.hash==="#pg-account") setTimeout(showDashboard,80);
+window.addEventListener("hashchange",function(){ if(location.hash==="#pg-account") setTimeout(showDashboard,80); });
+})();
+</script>
+<style>.m-only{display:none}@media(max-width:760px){.m-only{display:block}}</style>
+<script>
+/* ---- live dhikr demo on the hero arch ---- */
+(function(){
+  var arch=document.querySelector(".arch"); if(!arch) return;
+  var svg=arch.querySelector(".arch-beads"), path=svg.querySelector("path");
+  var pill=arch.querySelector(".demo-pill"), arEl=pill.querySelector(".ar"), cnt=pill.querySelector("b");
+  var hint=arch.querySelector(".demo-hint");
+  var PH=["\u0633\u064f\u0628\u0652\u062d\u064e\u0627\u0646\u064e \u0627\u0644\u0644\u0651\u064e\u0647\u0650","\u0627\u0644\u0652\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0644\u0651\u064e\u0647\u0650","\u0627\u0644\u0644\u0651\u064e\u0647\u064f \u0623\u064e\u0643\u0652\u0628\u064e\u0631\u064f"];
+  var NS="http://www.w3.org/2000/svg", N=33, stage=0, n=0, beads=[], lit=false;
+  function build(){
+    var w=arch.clientWidth-28, h=arch.clientHeight-28;
+    if(w<40||h<40) return;
+    svg.setAttribute("viewBox","0 0 "+w+" "+h);
+    var r=Math.min(201,w/2), rb=16;
+    path.setAttribute("d","M "+(w/2)+" "+h+" L "+rb+" "+h+" A "+rb+" "+rb+" 0 0 1 0 "+(h-rb)+" L 0 "+r+" A "+r+" "+r+" 0 0 1 "+r+" 0 L "+(w-r)+" 0 A "+r+" "+r+" 0 0 1 "+w+" "+r+" L "+w+" "+(h-rb)+" A "+rb+" "+rb+" 0 0 1 "+(w-rb)+" "+h+" Z");
+    var L=path.getTotalLength(); beads=[];
+    while(svg.childNodes.length>1) svg.removeChild(svg.lastChild);
+    for(var i=0;i<N;i++){
+      var pt=path.getPointAtLength(L*i/N);
+      var c=document.createElementNS(NS,"circle");
+      c.setAttribute("cx",pt.x.toFixed(1)); c.setAttribute("cy",pt.y.toFixed(1)); c.setAttribute("r","3.4");
+      c.setAttribute("class","ab-bead"+((i<n)?" lit":""));
+      svg.appendChild(c); beads.push(c);
+    }
+  }
+  function paint(){
+    arEl.textContent=PH[stage]; cnt.textContent=n+" / 33";
+    pill.classList.remove("pop"); void pill.offsetWidth; pill.classList.add("pop");
+  }
+  function ripple(x,y){
+    var d=document.createElement("div"); d.className="arch-ripple";
+    d.style.left=x+"px"; d.style.top=y+"px"; arch.appendChild(d);
+    setTimeout(function(){d.remove()},750);
+  }
+  function tap(x,y){
+    n++;
+    if(beads[n-1]) beads[n-1].classList.add("lit");
+    paint(); if(x!=null) ripple(x,y);
+    if(!lit){lit=true; hint.classList.add("off");}
+    if(n===N){
+      setTimeout(function(){
+        svg.classList.add("flash");
+        setTimeout(function(){
+          svg.classList.remove("flash");
+          beads.forEach(function(b){b.classList.remove("lit")});
+          stage=(stage+1)%3; n=0; paint();
+        },920);
+      },260);
+    }
+  }
+  arch.addEventListener("click",function(e){
+    if(e.detail===0) return;
+    var rc=arch.getBoundingClientRect();
+    tap(e.clientX-rc.left,e.clientY-rc.top);
+  });
+  arch.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();
+      tap(arch.clientWidth/2,arch.clientHeight*0.62);}
+  });
+  var rt; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(build,150)});
+  build();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){build()});
+})();
+</script>
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar=document.querySelector(".nav-progress");
+  function prog(){ if(!bar)return; var d=document.documentElement,max=d.scrollHeight-window.innerHeight,y=window.scrollY||d.scrollTop||0;
+    bar.style.width=(max>0?(y/max*100):0)+"%"; }
+  addEventListener("scroll",prog,{passive:true}); addEventListener("resize",prog); prog();
+  var counts=document.querySelectorAll(".stats .stat b");
+  function run(el){ var m=(el.textContent||"").match(/^(\d+)(%)?$/); if(!m)return;
+    var t=parseInt(m[1],10),suf=m[2]||"",st=null;
+    function step(ts){ if(!st)st=ts; var p=Math.min(1,(ts-st)/900),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(t*e)+suf; if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step); }
+  if(!rm&&window.IntersectionObserver&&counts.length){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(e.target); io.unobserve(e.target);} }); },{threshold:.4});
+    counts.forEach(function(el){ io.observe(el); }); }
+  if(!rm&&matchMedia("(pointer:fine)").matches){
+    var arch=document.querySelector(".arch");
+    if(arch){ var wrap=arch.parentElement;
+      wrap.addEventListener("mousemove",function(ev){ var r=arch.getBoundingClientRect();
+        var dx=(ev.clientX-(r.left+r.width/2))/(r.width/2),dy=(ev.clientY-(r.top+r.height/2))/(r.height/2);
+        arch.style.setProperty("--px",(dx*7).toFixed(1)+"px"); arch.style.setProperty("--py",(dy*7).toFixed(1)+"px"); });
+      wrap.addEventListener("mouseleave",function(){ arch.style.setProperty("--px","0px"); arch.style.setProperty("--py","0px"); }); } }
+})();
+</script>
+</body>
+</html>
